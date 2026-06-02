@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http：//mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace是MyBatis里面的命令空间,当前项目是唯一的-->
+<!--org.example.mybatis包+类UserMapper的存在的,接口类-->
+<mapper namespace="org.example.mybatis.UserMapper">
+    <!--  void save(User user);-->
+    <!--  如果需要获取新插入id的值,需要配置2个属性-->
+    <insert id="save" parameterType="org.example.mybatis.User" useGeneratedKeys="true" keyProperty="id">
+        <!--    t_user表名里面写的是字段名,VALUES里面写的是User类里面属性名-->
+        INSERT INTO t_user(name,salary,hiredate) VALUES(#{name},#{salary},#{hiredate})
+    </insert>
+
+    <update id="update" parameterType="org.example.mybatis.User">
+        UPDATE t_user SET name=#{name},salary=#{salary},hiredate=#{hiredate}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="delete" parameterType="long">
+        DELETE FROM t_user WHERE id=#{id}
+    </delete>
+
+    <!--  查询都要配置返回的对象类型-->
+    <select id="get" parameterType="long" resultType="org.example.mybatis.User">
+        SELECT * FROM t_user WHERE id=#{id}
+    </select>
+
+    <select id="getAll"  resultType="org.example.mybatis.User">
+        SELECT * FROM t_user
+    </select>
+</mapper>
